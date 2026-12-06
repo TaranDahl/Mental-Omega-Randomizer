@@ -1,5 +1,7 @@
 """Unlock dashboard and progression-view rendering."""
 
+from randomizer.localization.game_data import localized_mission_title
+
 from ._dependencies import (
     GRID_COMPLETED,
     GRID_LOCKED,
@@ -561,7 +563,7 @@ class UnlockViewController:
             archipelago_counts = self.archipelago_mission_location_counts(code)
             if archipelago_counts is not None:
                 done_checks, total_checks = archipelago_counts
-            lines.append(selected['title'])
+            lines.append(localized_mission_title(selected, code))
             lines.append(f'Code: {code}  •  Faction: {selected.get("side", "Unknown")}')
             if progression_mode == 'Grid Mode':
                 node = self.state.get('grid', {}).get('nodes', {}).get(code, {})

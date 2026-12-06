@@ -2,6 +2,11 @@
 
 from randomizer.missions.catalogue import mission_build_label
 from randomizer.challenges.presentation import challenge_color_group
+from randomizer.localization.game_data import (
+    localized_briefing_text,
+    localized_mission_title,
+    briefing_includes_objectives,
+)
 
 from ._dependencies import (
     ARSENAL_MODE,
@@ -350,7 +355,7 @@ class ProgressionController(GridAccessController):
         for idx, mission in self.visible_missions():
             code = mission['code']
             side = challenge_color_group(mission) or mission.get('side', '')
-            title = mission.get('title', code)
+            title = localized_mission_title(mission, code)
             checks_done, checks_total = self.mission_check_counts(code)
             if self.is_mission_complete(code):
                 state = 'Done'
@@ -611,11 +616,11 @@ class ProgressionController(GridAccessController):
         """Return player-facing mission context for Grid and Shop hover."""
         if not mission:
             return ''
-        lines = [mission.get('title') or mission.get('code', 'Mission')]
+        lines = [localized_mission_title(mission) or mission.get('code', 'Mission')]
         requirements = self.grid_mission_requirements_text(mission.get('code'))
         if requirements:
             lines.extend(('', requirements))
-        briefing = str(mission.get('briefing') or '').strip()
+        briefing = localized_briefing_text(mission)
         if briefing:
             lines.extend(('', 'Briefing:', briefing))
         objectives = [
@@ -623,7 +628,7 @@ class ProgressionController(GridAccessController):
             for objective in mission.get('objectives', ())
             if str(objective).strip()
         ]
-        if objectives:
+        if objectives and not briefing_includes_objectives(mission):
             lines.extend(('', 'Objectives:'))
             lines.extend(
                 f'{index}. {objective}'

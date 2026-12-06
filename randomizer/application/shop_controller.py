@@ -23,6 +23,7 @@ from ._dependencies import (
 )
 
 from randomizer.rewards.definitions import unit_display_label
+from randomizer.localization.game_data import localized_mission_title
 from randomizer.rewards.display import (
     buff_effect_lines, reward_display_name, unit_buff_counts, inherited_unit_buff_rewards,
 )
@@ -985,8 +986,8 @@ class ShopController(ShopPolishController):
                         mission = self._shop_mission(
                             run.failed_mission_code
                         )
-                        mission_name = (
-                            mission.get('title') or run.failed_mission_code
+                        mission_name = localized_mission_title(
+                            mission, run.failed_mission_code
                         )
                         detail = (
                             f'Mission failed at stage {run.failed_stage}: '
@@ -1114,7 +1115,7 @@ class ShopController(ShopPolishController):
         for offer in offers:
             code = str(offer.mission_code or '').upper()
             mission = self._shop_mission(code)
-            title = str(mission.get('title') or code)
+            title = str(localized_mission_title(mission, code) or code)
             label = f'{title} [{code}]'
             labels.append(label)
             code_by_label[label] = code

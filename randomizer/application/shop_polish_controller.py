@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from tkinter import ttk
 
 from randomizer.missions.catalogue import mission_build_label
+from randomizer.localization.game_data import localized_mission_title
 
 from randomizer.rewards.definitions import unit_display_label
 from randomizer.rewards.display import (
@@ -421,7 +422,7 @@ class ShopPolishController(ShopArchipelagoController):
                 marker = ' [IN PROGRESS]' if selected else ''
                 lines.extend((
                     '',
-                    f'{mission.get("title") or offer.mission_code} '
+                    f'{localized_mission_title(mission, offer.mission_code)} '
                     f'({offer.mission_code}){marker}',
                     f'{mission.get("side") or "Unknown faction"} | '
                     f'{definition.display_name} | '
@@ -550,7 +551,7 @@ class ShopPolishController(ShopArchipelagoController):
                 self.shop_eased_difficulty_labels(run, offer.mission_code)
             )
             reward_hidden = offer.mission_code in hidden and not selected
-            title = mission.get('title') or offer.mission_code
+            title = localized_mission_title(mission, offer.mission_code)
             faction = mission.get('side') or 'Unknown faction'
             enemy_buff_entries = self._shop_enemy_scaling_entries_for_offer(
                 run, offer
@@ -1892,13 +1893,14 @@ class ShopPolishController(ShopArchipelagoController):
             ):
                 mission = self._shop_mission(code)
                 tree.insert(
-                    '', 'end', values=(stage, mission.get('title') or code)
+                    '', 'end',
+                    values=(stage, localized_mission_title(mission, code)),
                 )
         self.refresh_shop_summary()
 
     def refresh_shop_summary(self):
         titles = {
-            code: mission.get('title') or code
+            code: localized_mission_title(mission, code)
             for code, mission in self._mission_by_code.items()
         }
         self.shop_summary_var.set('\n'.join(run_summary_lines(

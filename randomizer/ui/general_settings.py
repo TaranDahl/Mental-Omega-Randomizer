@@ -1,5 +1,7 @@
 """Mission-assistance and appearance settings widgets."""
 
+from randomizer.localization import available_languages
+
 from ._builder_dependencies import WidgetTooltip, ttk
 
 
@@ -75,4 +77,23 @@ def build_general_settings(self, settings_frame):
         'Shows locked grid nodes as ? tiles. Completing a visible mission reveals '
         'newly unlocked mission names and faction colors. Archipelago key modes '
         'always show mission names, costs, and access requirements.',
+    )
+    language_frame = ttk.Frame(appearance_frame)
+    self.language_frame = language_frame
+    language_frame.grid(row=3, column=0, sticky='w', pady=(6, 0))
+    ttk.Label(language_frame, text='Language:').grid(row=0, column=0, sticky='w')
+    self.language_buttons = []
+    for column, (code, name) in enumerate(available_languages(), start=1):
+        button = ttk.Radiobutton(
+            language_frame,
+            text=name,
+            value=code,
+            variable=self.language_var,
+            command=self.on_language_changed,
+        )
+        button.grid(row=0, column=column, sticky='w', padx=(8, 0))
+        self.language_buttons.append(button)
+    WidgetTooltip(
+        self.language_buttons[0] if self.language_buttons else language_frame,
+        'Language changes take effect after restarting the launcher.',
     )

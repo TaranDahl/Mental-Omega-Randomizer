@@ -3,6 +3,7 @@
 import uuid
 
 from randomizer.coop import feature
+from randomizer.localization import current_language
 
 from ._dependencies import (
     ARSENAL_FACTIONS,
@@ -180,6 +181,7 @@ class LauncherApp(
         self._shop_launch_run = None
         self._shop_launch_mission_pool = ()
         self.dark_mode_var = tk.BooleanVar(value=bool(self.config.get('dark_mode', False)))
+        self.language_var = tk.StringVar(value=current_language())
         self.hide_reward_details_var = tk.BooleanVar(
             value=bool(self.config.get('hide_reward_details', False))
         )
@@ -631,5 +633,8 @@ class LauncherApp(
 
 
 def main():
+    from randomizer.localization import install as install_localization
+
+    install_localization()
     app = LauncherApp()
     app.mainloop()

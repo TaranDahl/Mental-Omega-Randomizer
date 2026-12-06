@@ -422,6 +422,7 @@ class WindowController(GameModeNavigationController):
 
     def save_ui_preferences(self):
         self.config['dark_mode'] = bool(self.dark_mode_var.get())
+        self.config['language'] = self.language_var.get()
         self.config['hide_reward_details'] = bool(self.hide_reward_details_var.get())
         self.config['hide_locked_grid_missions'] = bool(
             self.hide_locked_grid_missions_var.get()
@@ -442,6 +443,14 @@ class WindowController(GameModeNavigationController):
     def on_hide_reward_details_changed(self):
         self.save_ui_preferences()
         self.refresh_progress_view()
+
+    def on_language_changed(self):
+        self.save_ui_preferences()
+        messagebox.showinfo(
+            'Language',
+            'Language changes take effect after restarting the launcher.',
+            parent=self,
+        )
 
     def on_hide_locked_grid_missions_changed(self):
         self.save_ui_preferences()

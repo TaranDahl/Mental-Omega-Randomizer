@@ -17,6 +17,11 @@ from randomizer.core.paths import APP_DIR, GAME_ROOT, LAUNCHER_LOG
 def run_launcher():
     """Load config-dependent application modules with visible startup errors."""
     try:
+        # Chinese localisation patches Tk display surfaces before any widget
+        # exists, so import order matters: install first, then build the app.
+        from randomizer.localization import install as install_localization
+
+        install_localization()
         from randomizer.application.app import main
         main()
         return 0

@@ -363,6 +363,13 @@ that overlap only with full reward-plan and 97-map parity coverage.
 - `ui.json`: difficulties, game speeds, campaign/reward/progression choices,
   EVA announcer tags, reward-count messages, faction colors, and
   light/dark palettes.
+- `localization/`: display-time language catalogs. `zh-CN.json` holds launcher
+  UI strings and `zh-CN.game.json` the official Simplified Chinese game-data
+  names plus mission titles, briefings, and loading lines; see
+  [localization/README.md](localization/README.md) for the template format and
+  how `tools/build_zh_game_names.py` regenerates the game-name catalog from the
+  official Chinese language pack. These files never change saved state,
+  mission codes, unit IDs, or INI tokens.
 - `rewards/unit_data.json`: unit and defense rosters, base stats, reviewed
   transport passenger/open-top baselines and behavior exclusions, weapon stats,
   cross-faction role-equivalence groups, linked deployment/mutation buff identities,

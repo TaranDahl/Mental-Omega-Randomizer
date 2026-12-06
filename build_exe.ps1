@@ -199,6 +199,7 @@ try {
         --add-data "$staticConfigPath\*.ini;configs" `
         --add-data "$staticConfigPath\README.md;configs" `
         --add-data "$staticConfigPath\rewards;configs\rewards" `
+        --add-data "$staticConfigPath\localization;configs\localization" `
         --add-data "$configManifestPath;configs" `
         --add-data "$assetPath;assets" `
         --add-data "$scriptDir\Archipelago\generation_missions.json;Archipelago" `

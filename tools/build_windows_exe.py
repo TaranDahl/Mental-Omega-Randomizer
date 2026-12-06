@@ -209,6 +209,8 @@ def build(output: Path) -> None:
             '--add-data',
             add_data(configs / 'rewards', r'configs\rewards'),
             '--add-data',
+            add_data(configs / 'localization', r'configs\localization'),
+            '--add-data',
             add_data(manifest, 'configs'),
             '--add-data',
             add_data(assets, 'assets'),

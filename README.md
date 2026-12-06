@@ -74,6 +74,24 @@ For multiworld play, also download the matching `mental_omega.apworld` and
 follow [Mental Omega Archipelago Setup](Archipelago/SETUP.md). Never combine a
 launcher and APWorld from different releases.
 
+## 简体中文 / Simplified Chinese
+
+The launcher ships with a complete Simplified Chinese interface. Switch between
+**简体中文** and **English** under **Appearance & Hidden Settings → Language**
+(设置页底部), then restart the launcher. The choice is stored as `language` in
+`configs/player/mental_omega_randomizer.yaml`; `zh-CN` is the default for this
+fork and `en` disables translation entirely.
+
+Translation is display-only: mission codes, unit IDs, reward identities, option
+values, INI tokens, and saved state stay English, so existing saves, co-op
+peers, and Archipelago rooms keep working. Unit, building and mission names use
+the official Simplified Chinese language pack of Mental Omega; missing names
+fall back to English.
+
+Add or adjust wording in [configs/localization](configs/localization/README.md);
+`tools/build_zh_game_names.py --mix <language-pack mix>` regenerates the
+official game-name catalog from the game's Chinese language pack.
+
 ## Release Safety and Verification
 
 The Windows launcher supports optional in-place updates from GitHub Releases.
@@ -146,6 +164,7 @@ Each document has one purpose so the same behavior is not maintained in several 
 | [COOP_CONNECTION_GUIDE.md](COOP_CONNECTION_GUIDE.md) | Multiplayer players | Private-network setup, host/guest flow, firewall helper, and connection diagnostics |
 | [TECHNICAL_FINDINGS.md](TECHNICAL_FINDINGS.md) | Developers | Launch architecture, generated-map pipeline, objective/victory hook implementation, reward planning, tech locking, and buff safety |
 | [configs/README.md](configs/README.md) | Maintainers and advanced users | Editable static mission, faction, reward, unit, and UI JSON configuration |
+| [configs/localization/README.md](configs/localization/README.md) | Translators and maintainers | Chinese UI/game-name catalogs, template placeholder format, and how to update wording |
 | [Archipelago/SETUP.md](Archipelago/SETUP.md) | Multiworld players and hosts | APWorld installation, YAML generation, connection, and artifact verification |
 | `configs/player/mental_omega_randomizer.yaml` | Launcher/runtime | Saved standalone option values; it is data, not a second source of documentation |
 
@@ -240,12 +259,14 @@ The report is written to `RandomizerLauncherData\self_check.json`.
 | `randomizer/config/` | Player YAML, static JSON loading, schema validation, and tuning adapters |
 | `randomizer/core/` | Paths, storage, diagnostics, version, and collection primitives |
 | `randomizer/launch/` | Spawn and option INI mechanics |
+| `randomizer/localization/` | Language selection, Chinese display catalogs, Tk display hooks, and localized mission text |
 | `randomizer/maps/` | INI parsing, map pipeline, ownership, clones, buffs, hooks, settings, and powers |
 | `randomizer/missions/` | Mission catalogue, house policy, access safety, and Tier 1 starters |
 | `randomizer/progression/` | Grid topology and persisted progression normalization |
 | `randomizer/rewards/` | Reward definitions, display, planning, roster, and weapon data |
 | `randomizer/ui/` | Widget layout, settings panels, themes, tooltips, Grid rendering, and cameos |
 | `configs/` | Editable static policy/templates plus ignored `player/` runtime YAML |
+| `configs/localization/` | Simplified Chinese UI strings and official game-data name catalogs |
 | `tools/` | Maintainer audits/data generation and optional private-network setup helper |
 | `build_exe.ps1` | PyInstaller build workflow |
 | `build_exe_wine.sh` | Windows PyInstaller build through Wine on Linux |

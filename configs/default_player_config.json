@@ -5,6 +5,7 @@
     "defaults": {
       "player_name": "Commander",
       "game": "Mental Omega",
+      "language": "zh-CN",
       "mission_category": "campaign",
       "coop_mode": false,
       "challenge_player_count": 1,

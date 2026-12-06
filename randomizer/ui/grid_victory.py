@@ -3,6 +3,8 @@
 import tkinter as tk
 from tkinter import ttk
 
+from randomizer.localization.game_data import localized_mission_title
+
 from randomizer.progression.grid import required_goals
 from randomizer.ui.viewport import fit_dialog
 
@@ -90,7 +92,9 @@ def _show_grid_victory(app, goal_count):
     scroll.pack(side='right', fill='y')
     rows.pack(side='left', fill='both', expand=True)
     for code in completed:
-        name = missions.get(code, {}).get('title') or code
+        name = localized_mission_title(
+            missions.get(code) or code, code
+        )
         rows.insert('', 'end', values=(name, _format_time(times.get(code))))
 
     def finish(_event=None):

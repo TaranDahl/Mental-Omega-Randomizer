@@ -1,6 +1,7 @@
 """Advanced reward-pool controls and setting dependencies."""
 
 from randomizer.challenges.presentation import challenge_color_group
+from randomizer.localization.game_data import localized_mission_title
 
 from ._dependencies import (
     ARSENAL_MODE,
@@ -136,7 +137,7 @@ class AdvancedSettingsController:
     def advanced_mission_entry(self, mission):
         return {
             'id': mission['code'].upper(),
-            'label': mission.get('title') or mission['code'],
+            'label': localized_mission_title(mission, mission['code']),
             'campaign': challenge_color_group(mission) or normalize_faction(mission.get('side', '')),
             'faction': challenge_color_group(mission) or normalize_faction(mission.get('side', '')),
             'mission_category': mission.get('mission_category'),
@@ -833,7 +834,9 @@ class AdvancedSettingsController:
                         index % mission_columns,
                         {
                             'id': mission['code'].upper(),
-                            'label': mission.get('title') or mission['code'],
+                            'label': localized_mission_title(
+                                mission, mission['code']
+                            ),
                             'faction': faction,
                         },
                         'missions',
